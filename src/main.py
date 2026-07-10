@@ -22,6 +22,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Roteadores da API
+from .routers import leito
+app.include_router(leito.router)
+
 # Servir frontend Vue
 dist_path = os.path.join(os.path.dirname(__file__), "static", "dist")
 
