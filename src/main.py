@@ -23,8 +23,11 @@ app = FastAPI(
 )
 
 # Roteadores da API
-from .routers import leito
+from .routers import leito, exame, status, relatorio
 app.include_router(leito.router)
+app.include_router(exame.router)
+app.include_router(status.router)
+app.include_router(relatorio.router)
 
 # Servir frontend Vue
 dist_path = os.path.join(os.path.dirname(__file__), "static", "dist")
